@@ -1,0 +1,15 @@
+[Unit]
+Description=Trading Engine (Alpaca)
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/trading-platform
+EnvironmentFile=/home/ubuntu/trading-platform/.env
+ExecStart=/home/ubuntu/trading-platform/.venv/bin/python /home/ubuntu/trading-platform/engine.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
